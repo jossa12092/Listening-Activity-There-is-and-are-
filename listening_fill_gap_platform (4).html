@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1- Listening Platform – Fill in the Gaps</title>
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #111827;
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.12);
+      --border: rgba(255,255,255,0.14);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --good: #10b981;
+      --shadow: 0 18px 45px rgba(0,0,0,0.25);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.22), transparent 30%),
+        radial-gradient(circle at top right, rgba(34,197,94,0.18), transparent 28%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      padding: 28px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.6;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .card.half { grid-column: span 12; }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .sub {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 18px 0 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #08111f;
+      box-shadow: 0 10px 20px rgba(56,189,248,0.20);
+    }
+
+    .audio-btn {
+      min-width: 58px;
+      min-height: 58px;
+      border-radius: 18px;
+      font-size: 1.35rem;
+      padding: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.10);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .actionbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .rate-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    select, input[type="text"] {
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      padding: 10px 12px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    select option {
+      color: #111827;
+      background: #ffffff;
+    }
+
+    input[type="text"]::placeholder {
+      color: #d1d5db;
+    }
+
+    .listening-text {
+      line-height: 2.1;
+      font-size: 1.02rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    .gap-select {
+      min-width: 130px;
+      margin: 0 4px;
+      font-weight: 700;
+    }
+
+    .gap-input {
+      width: 140px;
+      margin: 0 4px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .result-panel {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .score-big {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+
+    .feedback-line {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .legend-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+    }
+
+    .ok {
+      border-color: rgba(16,185,129,0.55) !important;
+      background: rgba(16,185,129,0.16) !important;
+    }
+
+    .wrong {
+      border-color: rgba(239,68,68,0.55) !important;
+      background: rgba(239,68,68,0.14) !important;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .mini {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>A1- Listening Platform</h1>
+      <p>
+        Listen carefully and complete the activities. Listening 1 uses dropdown options.
+        Listening 2 uses writing. This practice reviews <strong>there is</strong>, <strong>there are</strong>,
+        <strong>a</strong>, <strong>an</strong>, <strong>some</strong>, <strong>any</strong>, and basic vocabulary.
+      </p>
+      <div class="chips">
+        <div class="chip">Listening 1: dropdown gaps</div>
+        <div class="chip">Listening 2: write the missing words</div>
+        <div class="chip">Automatic score: 1.0 to 5.0</div>
+        <div class="chip">Modern responsive design</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card half">
+        <h2>Listening 1</h2>
+        <div class="sub">
+          Listen to Laura’s monologue. Then choose the correct option in each gap.
+        </div>
+        <div class="controls">
+          <button class="primary audio-btn" onclick="speakText('text1')" aria-label="Play listening 1" title="Play listening 1">🔊</button>
+        </div>
+
+        <div class="listening-text" id="activity1"></div>
+      </section>
+
+      <section class="card half">
+        <h2>Listening 2</h2>
+        <div class="sub">
+          Listen to Tom’s monologue. Then write the missing words. Use correct spelling.
+        </div>
+        <div class="controls">
+          <button class="primary audio-btn" onclick="speakText('text2')" aria-label="Play listening 2" title="Play listening 2">🔊</button>
+        </div>
+
+        <div class="listening-text" id="activity2"></div>
+      </section>
+
+      <section class="card">
+        <h2>Check your work</h2>
+        <div class="sub">
+          When students finish both listenings, click the button below to see the final score and detailed feedback.
+        </div>
+
+        <div class="actionbar">
+          <button class="primary" onclick="gradeActivities()">Check answers and calculate score</button>
+          <button class="secondary" onclick="resetActivities()">Reset activity</button>
+          <button class="secondary" onclick="showAnswers()">Show correct answers</button>
+        </div>
+
+        <div class="result-panel" id="resultPanel">
+          <div class="mini">The result will appear here.</div>
+        </div>
+
+        <div class="footer-note">
+          Recommended use: first play the audio without stopping, then play it again and complete the gaps.
+          The voice is generated by the browser, so the pronunciation can vary slightly depending on the device.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const monologue1 = `Hello. My name is Laura. I am in my classroom. There is one teacher in the room. There are twelve students in the class. There is a big board on the wall. There are three windows near the door. There is a clock above the board.
+
+Now I talk about my school bag. There is a notebook in my bag. There is a pencil case too. There are two pens and three pencils. There is an eraser in my bag. There is not a laptop.
+
+After school, I go home. There is a kitchen in my house. There is a table in the kitchen. There are four chairs around the table. There is a fridge near the window. There are some apples on the table.
+
+I like my classroom, my bag, and my house.
+
+Thank you.`;
+
+    const monologue2 = `Hello. My name is Tom. This is my house.
+
+There is a kitchen in my house. There is a table and a fridge in the kitchen. There is an apple on the table. There are some bananas next to the apple. There is a chair near the table.
+
+There is a living room too. There is a sofa in the living room. There are some books on the sofa. There is a lamp next to it.
+
+In my bedroom, there is a bed and a small desk. There is a notebook on the desk. There are some pens in the drawer. There is not any computer in my bedroom. There are not any toys on the floor.
+
+I like my house very much.
+
+Thank you.`;
+
+    const activity1Items = [
+      { type: 'text', text: 'Hello. My name is ' },
+      { type: 'select', id: 'a1_1', answer: 'Laura', options: ['Tom', 'Laura', 'Anna', 'Julia'] },
+      { type: 'text', text: '. I am in my ' },
+      { type: 'select', id: 'a1_2', answer: 'classroom', options: ['kitchen', 'classroom', 'bedroom', 'bathroom'] },
+      { type: 'text', text: '. There ' },
+      { type: 'select', id: 'a1_3', answer: 'is', options: ['is', 'are', 'am', 'be'] },
+      { type: 'text', text: ' one teacher in the room. There ' },
+      { type: 'select', id: 'a1_4', answer: 'are', options: ['is', 'are', 'am', 'has'] },
+      { type: 'text', text: ' twelve students in the class. There is a big ' },
+      { type: 'select', id: 'a1_5', answer: 'board', options: ['board', 'bed', 'lamp', 'desk'] },
+      { type: 'text', text: ' on the wall. There are three windows near the ' },
+      { type: 'select', id: 'a1_6', answer: 'door', options: ['sofa', 'window', 'door', 'drawer'] },
+      { type: 'text', text: '. There is a ' },
+      { type: 'select', id: 'a1_7', answer: 'clock', options: ['clock', 'notebook', 'fridge', 'teacher'] },
+      { type: 'text', text: ' above the board. Now I talk about my school bag. There is ' },
+      { type: 'select', id: 'a1_8', answer: 'a', options: ['a', 'an', 'some', 'any'] },
+      { type: 'text', text: ' notebook in my bag. There ' },
+      { type: 'select', id: 'a1_9', answer: 'are', options: ['is', 'are', 'am', 'be'] },
+      { type: 'text', text: ' two pens and three pencils. There is not a laptop. There are ' },
+      { type: 'select', id: 'a1_10', answer: 'some', options: ['a', 'an', 'some', 'any'] },
+      { type: 'text', text: ' apples on the table. Thank you.' }
+    ];
+
+    const activity2Items = [
+      { type: 'text', text: 'Hello. My name is ' },
+      { type: 'input', id: 'a2_1', answer: 'Tom' },
+      { type: 'text', text: '. This is my house. There ' },
+      { type: 'input', id: 'a2_2', answer: 'is' },
+      { type: 'text', text: ' a kitchen in my house. There is a table and a ' },
+      { type: 'input', id: 'a2_3', answer: 'fridge' },
+      { type: 'text', text: ' in the kitchen. There is ' },
+      { type: 'input', id: 'a2_4', answer: 'an' },
+      { type: 'text', text: ' apple on the table. There are ' },
+      { type: 'input', id: 'a2_5', answer: 'some' },
+      { type: 'text', text: ' bananas next to the apple. There is a ' },
+      { type: 'input', id: 'a2_6', answer: 'chair' },
+      { type: 'text', text: ' near the table. There is a living room too. There is a ' },
+      { type: 'input', id: 'a2_7', answer: 'sofa' },
+      { type: 'text', text: ' in the living room. There is a lamp next to it. In my bedroom, there is a bed and a small ' },
+      { type: 'input', id: 'a2_8', answer: 'desk' },
+      { type: 'text', text: '. There are ' },
+      { type: 'input', id: 'a2_9', answer: 'some' },
+      { type: 'text', text: ' pens in the drawer. There is not ' },
+      { type: 'input', id: 'a2_10', answer: 'any' },
+      { type: 'text', text: ' computer in my bedroom. Thank you.' }
+    ];
+
+    const allAnswers = [
+      ...activity1Items.filter(i => i.type === 'select').map(i => ({ id: i.id, answer: i.answer, type: 'select' })),
+      ...activity2Items.filter(i => i.type === 'input').map(i => ({ id: i.id, answer: i.answer, type: 'input' }))
+    ];
+
+    let currentUtterance = null;
+
+    function renderActivity(targetId, items) {
+      const container = document.getElementById(targetId);
+      container.innerHTML = '';
+
+      items.forEach(item => {
+        if (item.type === 'text') {
+          container.appendChild(document.createTextNode(item.text));
+        }
+
+        if (item.type === 'select') {
+          const select = document.createElement('select');
+          select.className = 'gap-select';
+          select.id = item.id;
+
+          const defaultOption = document.createElement('option');
+          defaultOption.value = '';
+          defaultOption.textContent = 'Choose';
+          select.appendChild(defaultOption);
+
+          item.options.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt;
+            option.textContent = opt;
+            select.appendChild(option);
+          });
+
+          select.addEventListener('change', () => {
+            if (select.value !== '') {
+              select.disabled = true;
+              select.classList.add('locked-select');
+            }
+          });
+
+          container.appendChild(select);
+        }
+
+        if (item.type === 'input') {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.id = item.id;
+          input.className = 'gap-input';
+          input.placeholder = 'type';
+          input.autocomplete = 'off';
+          container.appendChild(input);
+        }
+      });
+    }
+
+    function speakText(which) {
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('Your browser does not support speech synthesis.');
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(which === 'text1' ? monologue1 : monologue2);
+      utterance.lang = 'en-US';
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      utterance.rate = 0.95;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => /en-US|en_US/i.test(v.lang) && /Google|Microsoft|Samantha|Jenny|Aria|Zira|David/i.test(v.name))
+        || voices.find(v => /en/i.test(v.lang))
+        || null;
+      if (preferred) utterance.voice = preferred;
+
+      currentUtterance = utterance;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function pauseSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.pause();
+    }
+
+    function resumeSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.resume();
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      currentUtterance = null;
+    }
+
+    function normalize(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[.,!?;:]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function clearStyles() {
+      allAnswers.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el) {
+          el.classList.remove('ok', 'wrong');
+          el.title = '';
+        }
+      });
+    }
+
+    function gradeActivities() {
+      clearStyles();
+      let correct = 0;
+      const details = [];
+
+      allAnswers.forEach((item, index) => {
+        const el = document.getElementById(item.id);
+        const userAnswer = normalize(el.value);
+        const expected = normalize(item.answer);
+        const isRight = userAnswer === expected;
+
+        if (isRight) {
+          correct++;
+          el.classList.add('ok');
+        } else {
+          el.classList.add('wrong');
+          el.title = `Correct answer: ${item.answer}`;
+        }
+
+        details.push({
+          number: index + 1,
+          userAnswer: el.value || '—',
+          expected: item.answer,
+          isRight
+        });
+      });
+
+      const total = allAnswers.length;
+      const percentage = total ? (correct / total) : 0;
+      const score = (1 + (percentage * 4)).toFixed(1);
+
+      let message = 'Keep practicing.';
+      if (score >= 4.6) message = 'Excellent work. Your listening is very strong.';
+      else if (score >= 4.0) message = 'Very good job. You understand most of the audio.';
+      else if (score >= 3.0) message = 'Good effort. Review grammar words and key vocabulary.';
+      else if (score >= 2.0) message = 'You need more practice with there is / there are and articles.';
+
+      const panel = document.getElementById('resultPanel');
+      panel.innerHTML = `
+        <div class="mini">Final result</div>
+        <div class="score-big">${score} / 5.0</div>
+        <div class="feedback-line"><strong>Correct answers:</strong> ${correct} of ${total}</div>
+        <div class="feedback-line"><strong>Performance:</strong> ${message}</div>
+        <div class="legend">
+          ${details.map(d => `
+            <div class="legend-item ${d.isRight ? 'ok' : 'wrong'}">
+              <strong>Item ${d.number}</strong> — Your answer: <strong>${escapeHtml(d.userAnswer)}</strong> | Correct: <strong>${escapeHtml(d.expected)}</strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function showAnswers() {
+      allAnswers.forEach(item => {
+        const el = document.getElementById(item.id);
+        el.value = item.answer;
+      });
+      gradeActivities();
+    }
+
+    function resetActivities() {
+      const code = prompt('Enter reset code:');
+      if (code !== '2025') {
+        alert('Incorrect code.');
+        return;
+      }
+
+      stopSpeech();
+      allAnswers.forEach(item => {
+        const el = document.getElementById(item.id);
+        el.value = '';
+        el.classList.remove('ok', 'wrong');
+        el.title = '';
+        if (el.tagName === 'SELECT') {
+          el.disabled = false;
+          el.classList.remove('locked-select');
+        }
+      });
+      document.getElementById('resultPanel').innerHTML = '<div class="mini">The result will appear here.</div>';
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    renderActivity('activity1', activity1Items);
+    renderActivity('activity2', activity2Items);
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+  </script>
+</body>
+</html>
